@@ -11,8 +11,17 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarColors
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,12 +32,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.text.font.FontWeight
 import coil.compose.rememberAsyncImagePainter
 import androidx.navigation.NavController
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.sin
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScanningScreen(navController: NavController, imageUri: String?) {
     var scanProgress by remember { mutableStateOf(0f) }
@@ -44,7 +55,31 @@ fun ScanningScreen(navController: NavController, imageUri: String?) {
     LaunchedEffect(Unit) {
         scanProgress = 1f
     }
-    Scaffold { innerPadding ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {},
+                navigationIcon = {
+                    IconButton(
+                        onClick = {
+                            navController.popBackStack()
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Back",
+                            modifier = Modifier
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    navigationIconContentColor = Color.White,
+                    titleContentColor = Color.White
+                )
+            )
+        }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -75,7 +110,8 @@ fun ScanningScreen(navController: NavController, imageUri: String?) {
                     Modifier
                         .fillMaxSize()
                         .padding(30.dp)
-                ) {
+                )
+                {
 //                    // User image
                     Image(
                         painter = rememberAsyncImagePainter(model = imageUri),
@@ -115,6 +151,7 @@ fun ScanningScreen(navController: NavController, imageUri: String?) {
                             val phase: Float,
                             val speed: Float
                         )
+
                         val sparkles = remember {
                             val r = kotlin.random.Random(1337)
                             List(42) {
@@ -243,8 +280,18 @@ fun ScanningScreen(navController: NavController, imageUri: String?) {
                 }
             }
             Column(
-                modifier = Modifier.weight(1F)
+                modifier = Modifier
+                    .fillMaxSize()
+                    .weight(1F),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                Text(
+                    text = "SCANNING ...",
+                    color = Color(0xFFFFFFFF),
+                    fontSize = MaterialTheme.typography.headlineLarge.fontSize,
+                    fontWeight = FontWeight.Bold
+                )
             }
 
 
