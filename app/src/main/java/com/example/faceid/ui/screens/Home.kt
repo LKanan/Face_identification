@@ -96,7 +96,6 @@ fun HomeScreen(navController: NavController) {
     }
 
     Scaffold() { innerPadding ->    // Fond en dégradé vertical bleu foncé -> bleu moyen -> bleu plus clair
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
