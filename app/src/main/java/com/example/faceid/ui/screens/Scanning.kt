@@ -13,9 +13,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -109,7 +111,7 @@ fun ScanningScreen(navController: NavController, imageUri: String?) {
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .padding(30.dp)
+                        .padding(horizontal = 30.dp)
                 )
                 {
 //                    // User image
@@ -287,6 +289,23 @@ fun ScanningScreen(navController: NavController, imageUri: String?) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
+                    text="40%",
+                    color=Color(0xFF38BDF8),
+                    fontSize = MaterialTheme.typography.headlineSmall.fontSize,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.padding(5.dp))
+                LinearProgressIndicator(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(15.dp)
+                        .padding(horizontal = 25.dp),
+                    color = Color(0xFF38BDF8),
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                )
+                Spacer(modifier = Modifier
+                    .padding(15.dp))
+                Text(
                     text = "SCANNING ...",
                     color = Color(0xFFFFFFFF),
                     fontSize = MaterialTheme.typography.headlineLarge.fontSize,
@@ -300,3 +319,7 @@ fun ScanningScreen(navController: NavController, imageUri: String?) {
     }
 
 }
+
+
+
+
